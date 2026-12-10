@@ -1,16 +1,11 @@
-import { getPageImageUrl, source } from '@/lib/source';
-import {
-  DocsBody,
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-} from 'fumadocs-ui/layouts/docs/page';
-import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { createRelativeLink } from 'fumadocs-ui/mdx';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
+import { getPageImageUrl, source } from '@/lib/source';
 
 export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const params = await props.params;
@@ -29,7 +24,9 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
           components={getMDXComponents({
             a: createRelativeLink(source, page),
             img: (props) => {
-              return <ImageZoom {...props} />;
+              // React types allow Blob `src`, Next Image only accepts strings/static imports.
+              const src = typeof props.src === 'string' ? props.src : undefined;
+              return <ImageZoom {...props} src={src} />;
             },
             pre: (props) => (
               <CodeBlock {...props}>
