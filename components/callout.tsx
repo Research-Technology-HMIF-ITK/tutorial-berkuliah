@@ -37,17 +37,17 @@ export function Callout({
 
   return (
     <div
-      role="note"
+      role='note'
       data-callout={resolved}
       className={cn('callout', `callout-${resolved}`, className)}
       {...props}
     >
-      <span className="callout-icon" aria-hidden="true">
+      <span className='callout-icon' aria-hidden='true'>
         {icon ?? <Icon size={17} strokeWidth={2.25} />}
       </span>
-      <div className="callout-content">
-        {title ? <p className="callout-title">{title}</p> : null}
-        <div className="callout-body">{children}</div>
+      <div className='callout-content'>
+        {title ? <p className='callout-title'>{title}</p> : null}
+        <div className='callout-body'>{children}</div>
       </div>
     </div>
   );

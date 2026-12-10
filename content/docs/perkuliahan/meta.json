@@ -1,7 +1,4 @@
 {
   "title": "Perkuliahan",
-  "pages": [
-    "absensi-dan-presensi",
-    "email-kampus"
-  ]
+  "pages": ["absensi-dan-presensi", "email-kampus"]
 }
