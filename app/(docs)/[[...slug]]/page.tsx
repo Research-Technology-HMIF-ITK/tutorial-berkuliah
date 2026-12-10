@@ -24,9 +24,9 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
           components={getMDXComponents({
             a: createRelativeLink(source, page),
             img: (props) => {
-              // React types allow Blob `src`, Next Image only accepts strings/static imports.
-              const src = typeof props.src === 'string' ? props.src : undefined;
-              return <ImageZoom {...props} src={src} />;
+              // MDX resolves images to static imports; React's `img` type only declares string | Blob.
+              // Cast for the checker only: the runtime value (static import object) must pass through.
+              return <ImageZoom {...props} src={props.src as string | undefined} />;
             },
             pre: (props) => (
               <CodeBlock {...props}>
